@@ -628,11 +628,14 @@ async function openPastCarousel(trigger) {
 
   const folder = trigger.getAttribute('data-gallery-folder')
   const title = trigger.getAttribute('data-carousel-title') || 'Past Production'
-  const images = folder ? await getPastGalleryImages(folder) : []
+  const gallery = folder ? await getPastGalleryImages(folder) : []
+  const cover = trigger.getAttribute('data-playbill-src')
+  const images = gallery.length || !cover ? gallery : [cover]
 
   if (!images.length) return
 
   pastCarouselState.images = images
+  modal.querySelector('.past-carousel-controls').style.display = images.length > 1 ? '' : 'none'
   pastCarouselState.title = title
   pastCarouselState.index = 0
   renderPastCarousel()

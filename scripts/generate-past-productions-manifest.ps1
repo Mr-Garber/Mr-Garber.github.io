@@ -66,6 +66,16 @@ Get-ChildItem -LiteralPath $sourcePath -Directory |
 
     $images = Get-ChildItem -LiteralPath $folder.FullName -File |
       Where-Object { $_.Extension -match '^\.(png|jpe?g|webp)$' } |
+      Where-Object {
+        # Keep numbered copies if they contain a different image.
+        if ($_.BaseName -match '^(.+) \(\d+\)$') {
+          $original = Join-Path $_.DirectoryName ($Matches[1] + $_.Extension)
+          !(Test-Path -LiteralPath $original -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $original).Hash -ne (Get-FileHash -LiteralPath $_.FullName).Hash
+        } else {
+          $true
+        }
+      } |
       Sort-Object `
         @{ Expression = { Get-ManifestSortGroup $_ } }, `
         @{ Expression = { Get-ManifestSortValue $_ } }, `

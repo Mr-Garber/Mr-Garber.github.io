@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -35,77 +35,8 @@
   <!-- PAGE CONTENT -->
   <section class="page-content">
     <div class="resources-intro">
-      <p>Use the media player below to play rehearsal or accompaniment versions from the show.</p>
+      <p>Resources for our next show will be posted here.</p>
     </div>
-
-    <section class="resource-library" aria-labelledby="willy-wonka-heading">
-      <div class="resource-library-header">
-        <p class="resource-library-kicker">Rehearsal Music</p>
-        <h2 id="willy-wonka-heading">Willy Wonka Jr.</h2>
-        <p>Rehearsal and accompaniment tracks for the next show.</p>
-      </div>
-
-      <div class="audio-player-card">
-        <div class="audio-player-header">
-          <div class="player-info">
-            <p class="audio-track-number" id="current-track-number">Track 02</p>
-            <h3 id="current-track-title">Rock Island</h3>
-            <p class="audio-track-version" id="current-track-version">Rehearsal</p>
-          </div>
-          <div class="player-mode-toggle" role="group" aria-label="Select track version">
-            <button type="button" class="player-mode-button active" data-version="rehearsal">Rehearsal</button>
-            <button type="button" class="player-mode-button" data-version="accompaniment">Accompaniment</button>
-          </div>
-        </div>
-
-        <div class="player-controls">
-          <button id="player-prev" type="button" class="player-nav-button" aria-label="Previous track">⏮</button>
-          <button id="player-play-pause" type="button" class="player-play-button" aria-label="Play">▶</button>
-          <button id="player-next" type="button" class="player-nav-button" aria-label="Next track">⏭</button>
-          <audio id="shared-audio" preload="metadata">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-
-        <div class="player-progress-wrapper">
-          <span id="current-time">0:00</span>
-          <input id="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek playback position">
-          <span id="duration">0:00</span>
-        </div>
-      </div>
-
-      <div class="audio-library" role="list" id="audio-library">
-        <!-- Track cards will be generated dynamically from manifest -->
-      </div>
-    </section>
-
-    <section class="resource-library choreography-section" aria-labelledby="choreography-heading">
-      <div class="resource-library-header">
-        <p class="resource-library-kicker">Choreography</p>
-        <h2 id="choreography-heading">Dance Rehearsal Videos</h2>
-        <p>Practice and review the choreography for selected numbers.</p>
-      </div>
-
-      <div class="video-player-card">
-        <div class="audio-player-header">
-          <div class="player-info">
-            <p class="audio-track-number" id="current-choreography-number">Dance 1</p>
-            <h3 id="current-choreography-title">Golden Age of Chocolate</h3>
-          </div>
-        </div>
-
-        <div class="video-player-shell">
-          <div class="choreography-video-wrapper" id="choreography-video-wrapper"></div>
-          <div class="video-poster-card" id="choreography-poster" aria-hidden="true">
-            <span class="video-poster-label">Golden Age of Chocolate</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="audio-library video-library" role="list" id="choreography-library">
-        <!-- Choreography cards will be generated dynamically from manifest -->
-      </div>
-    </section>
   </section>
 
 </main>
